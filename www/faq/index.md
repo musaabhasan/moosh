@@ -6,6 +6,28 @@ layout: default
 FAQ
 ========
 
+<span class="anchor" id="class-not-found-after-update"></span>
+Class not found after updating moosh
+------------------------
+
+If you update moosh from a Git checkout and then see a PHP fatal error similar
+to `Class ... not found` when running `moosh --help`, Composer may still be
+using an older generated classmap.
+
+From the moosh directory, regenerate the Composer autoload files:
+
+    composer dump-autoload
+
+Then retry:
+
+    php moosh.php --help
+
+or run `moosh --help` if moosh is installed on your `PATH`.
+
+This is mainly relevant to Git-based updates. If moosh was installed from an
+operating system package, use that package manager's update or reinstall
+process first.
+
 <span class="anchor" id="default-options-overwrite"></span>
 Over-write default options.
 ------------------------
@@ -111,4 +133,3 @@ But in most of the cases, you should run moosh as the same user as the owner of 
 For example:
 
     sudo -u www-data moosh ...
-     
